@@ -6,5 +6,15 @@ resource "azurerm_site_recovery_hyperv_replication_policy" "site_recovery_hyperv
   recovery_point_retention_in_hours                  = each.value.recovery_point_retention_in_hours
   recovery_vault_id                                  = each.value.recovery_vault_id
   replication_interval_in_seconds                    = each.value.replication_interval_in_seconds
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      read   = timeouts.value.read
+      update = timeouts.value.update
+    }
+  }
 }
 
