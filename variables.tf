@@ -39,6 +39,14 @@ EOT
   validation {
     condition = alltrue([
       for k, v in var.site_recovery_hyperv_replication_policies : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.recovery_vault_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.site_recovery_hyperv_replication_policies : (
         v.recovery_point_retention_in_hours >= 0 && v.recovery_point_retention_in_hours <= 24
       )
     ])
@@ -60,6 +68,5 @@ EOT
     ])
     error_message = "must be one of: 30, 300"
   }
-  # Note: 2 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
 }
 
